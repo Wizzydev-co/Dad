@@ -1,0 +1,62 @@
+/* Shared styling for the standalone About, Contact and Categories pages. */
+.page-hero {
+  display: flex;
+  align-items: center;
+  min-height: 18rem;
+  padding-block: var(--space-5);
+  background: linear-gradient(115deg, #000 0%, #171717 68%, #241012 100%);
+  border-bottom: 1px solid var(--line-dark);
+  color: var(--white);
+}
+
+.page-hero-content { max-width: var(--container); }
+.page-hero h1 { max-width: 52rem; font-size: clamp(2.2rem, 6vw, 4.4rem); }
+.page-hero-content > p:last-child { max-width: 42rem; margin-top: 1rem; color: var(--muted-on-dark); font-size: 1.05rem; }
+.page-section { background: var(--black); color: var(--white); }
+.about-page-grid, .contact-page-grid { display: grid; grid-template-columns: 1fr; gap: var(--space-4); align-items: center; }
+.about-page-image { width: 100%; max-height: 33rem; object-fit: cover; border-radius: var(--radius); }
+.about-page-copy h2, .category-help h2 { font-size: clamp(1.7rem, 4vw, 2.5rem); }
+.about-page-copy p:not(.eyebrow) { margin-top: var(--space-2); color: var(--muted-on-dark); }
+.about-page-copy .btn { margin-top: var(--space-3); }
+.values-grid { display: grid; grid-template-columns: 1fr; gap: var(--space-2); }
+.value-card { padding: var(--space-3); background: var(--charcoal); border: 1px solid var(--line-dark); border-top: 3px solid var(--red); border-radius: var(--radius); }
+.value-card > i { margin-bottom: var(--space-2); color: var(--red); font-size: 1.5rem; }
+.value-card h3 { font-size: 1.1rem; }
+.value-card p, .contact-note p { margin-top: 0.6rem; color: var(--muted-on-dark); }
+.contact-page-grid { align-items: start; }
+.contact-page-list { margin-top: var(--space-3); }
+.contact-note { padding: var(--space-3); background: var(--charcoal); border: 1px solid var(--line-dark); border-top: 4px solid var(--red); border-radius: var(--radius); }
+.contact-note > i { margin-bottom: var(--space-2); color: var(--red); font-size: 1.5rem; }
+.contact-note h3 { font-size: 1.35rem; }
+.contact-note .btn { margin-top: var(--space-3); }
+.parts-category-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: var(--space-2); }
+.shop-product-grid { margin-top: var(--space-3); }
+.gallery-page-grid { margin-top: var(--space-3); }
+.gallery-page-grid .gallery-item { position: relative; overflow: hidden; border-radius: var(--radius); }
+.gallery-page-grid .gallery-item figcaption { position: absolute; right: 0; bottom: 0; left: 0; padding: 2.5rem 1rem 0.85rem; color: var(--white); font-weight: 600; background: linear-gradient(transparent, rgba(0, 0, 0, 0.85)); }
+.parts-category-card { overflow: hidden; background: var(--charcoal); border: 1px solid var(--line-dark); border-radius: var(--radius); transition: transform var(--transition), border-color var(--transition); }
+.parts-category-card:hover { transform: translateY(-4px); border-color: var(--red); }
+.parts-category-card img { width: 100%; aspect-ratio: 4 / 3; object-fit: cover; }
+.parts-category-card span { display: flex; align-items: center; justify-content: space-between; gap: 0.5rem; min-height: 3.8rem; padding: 0.8rem; }
+.parts-category-card strong { font-size: 0.9rem; line-height: 1.3; }
+.parts-category-card i { flex: 0 0 auto; color: var(--red); }
+.category-help { display: flex; flex-direction: column; align-items: flex-start; gap: var(--space-2); margin-top: var(--space-5); padding: var(--space-3); background: var(--charcoal); border-left: 4px solid var(--red); border-radius: var(--radius); }
+.category-help p:not(.eyebrow) { margin-top: 0.5rem; color: var(--muted-on-dark); }
+
+@media (min-width: 600px) {
+  .values-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+  .parts-category-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+  .category-help { flex-direction: row; align-items: center; justify-content: space-between; padding: var(--space-4); }
+}
+
+@media (min-width: 900px) {
+  .about-page-grid { grid-template-columns: 1fr 1fr; gap: var(--space-5); }
+  .contact-page-grid { grid-template-columns: 1.2fr 0.8fr; gap: var(--space-5); }
+  .parts-category-grid { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+  .shop-product-grid { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+  .contact-note { padding: var(--space-4); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .parts-category-card:hover { transform: none; }
+}

@@ -1,0 +1,44 @@
+{% load static %}
+{% firstof whatsapp_number "233247905203" as wa_number %}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="See the vehicles, parts and shop behind Francis Parts.">
+  <title>Gallery | Francis Parts</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+  <link rel="stylesheet" href="{% static 'assets/style.css' %}">
+  <link rel="stylesheet" href="{% static 'assets/pages.css' %}">
+</head>
+<body>
+  <a class="skip-link" href="#main">Skip to main content</a>
+  <header class="site-header"><nav class="nav container" aria-label="Main navigation">
+    <a class="logo" href="{% url 'home' %}" aria-label="Francis Parts home"><span class="logo-mark" aria-hidden="true"><i class="fa-solid fa-gear"></i></span><span class="logo-text">Francis <strong>Parts</strong></span></a>
+    <input type="checkbox" id="nav-toggle" class="nav-toggle"><label for="nav-toggle" class="nav-burger"><span class="sr-only">Open or close the menu</span><span class="burger-line" aria-hidden="true"></span></label>
+    <ul class="nav-links"><li><a href="{% url 'home' %}">Home</a></li><li><a href="{% url 'shop_parts' %}">Shop Parts</a></li><li><a href="{% url 'categories' %}">Categories</a></li><li><a href="{% url 'about' %}">About Us</a></li><li><a href="{% url 'gallery' %}" aria-current="page">Gallery</a></li><li><a href="{% url 'contact' %}">Contact</a></li></ul>
+    <a class="btn btn-whatsapp btn-sm nav-cta" href="https://wa.me/{{ wa_number }}" target="_blank" rel="noopener"><i class="fa-brands fa-whatsapp" aria-hidden="true"></i><span class="nav-cta-label">WhatsApp Us</span></a>
+  </nav></header>
+  <main id="main">
+    <section class="page-hero" aria-labelledby="page-title"><div class="container page-hero-content"><p class="eyebrow">A look at Francis Parts</p><h1 id="page-title">Parts, vehicles and <span class="text-red">our shop.</span></h1><p>Explore a few highlights from our range and the place we work to help you find the parts you need.</p></div></section>
+    <section class="section page-section"><div class="container"><header class="section-head"><p class="eyebrow">Photo gallery</p><h2>See what we do</h2><p>Browse our shop, vehicle and parts highlights.</p></header>
+      <div class="gallery-grid gallery-page-grid">
+        <figure class="gallery-item gallery-item-large"><img src="{% static 'assets/img/Gwagon.jpg' %}" alt="Black G-Wagon in a dramatic dark setting" loading="lazy"><figcaption>Vehicles we help keep moving</figcaption></figure>
+        <figure class="gallery-item"><img src="{% static 'assets/img/shop.jpg' %}" alt="Francis Parts shop interior" loading="lazy"><figcaption>Our shop</figcaption></figure>
+        <figure class="gallery-item"><img src="{% static 'assets/img/shelves.jpg' %}" alt="Shelves stocked with automobile spare parts" loading="lazy"><figcaption>Parts in stock</figcaption></figure>
+        <figure class="gallery-item"><img src="{% static 'assets/img/warehouse.jpg' %}" alt="Automotive parts warehouse" loading="lazy"><figcaption>Our warehouse</figcaption></figure>
+        <figure class="gallery-item"><img src="{% static 'assets/img/engine.jpg' %}" alt="Engine components" loading="lazy"><figcaption>Engine parts</figcaption></figure>
+        <figure class="gallery-item"><img src="{% static 'assets/img/brakes.jpg' %}" alt="Brake disc and caliper" loading="lazy"><figcaption>Brake systems</figcaption></figure>
+        <figure class="gallery-item"><img src="{% static 'assets/img/wheel.jpg' %}" alt="Tyre and alloy wheel" loading="lazy"><figcaption>Tyres and wheels</figcaption></figure>
+        <figure class="gallery-item"><img src="{% static 'assets/img/headlights.jpg' %}" alt="Modern vehicle headlight" loading="lazy"><figcaption>Lighting</figcaption></figure>
+      </div>
+      <div class="category-help"><div><p class="eyebrow">Need a part?</p><h2>Let us help you find the right fit.</h2><p>Share your vehicle details and our team will check availability.</p></div><a class="btn btn-red" href="{% url 'contact' %}">Contact us <i class="fa-solid fa-arrow-right" aria-hidden="true"></i></a></div>
+    </div></section>
+  </main>
+  <footer class="site-footer"><div class="container footer-inner"><div class="footer-brand"><a class="logo" href="{% url 'home' %}"><span class="logo-mark" aria-hidden="true"><i class="fa-solid fa-gear"></i></span><span class="logo-text">Francis <strong>Parts</strong></span></a><p>Quality Parts. Reliable Performance.</p></div><nav class="footer-nav" aria-label="Footer navigation"><ul><li><a href="{% url 'home' %}">Home</a></li><li><a href="{% url 'shop_parts' %}">Shop Parts</a></li><li><a href="{% url 'categories' %}">Categories</a></li><li><a href="{% url 'about' %}">About Us</a></li><li><a href="{% url 'gallery' %}">Gallery</a></li><li><a href="{% url 'contact' %}">Contact</a></li></ul></nav></div><div class="footer-bottom"><div class="container"><p>&copy; 2026 Francis Parts. All rights reserved.</p></div></div></footer>
+  <a class="wa-float" href="https://wa.me/{{ wa_number }}" target="_blank" rel="noopener" aria-label="Chat with Francis Parts on WhatsApp"><i class="fa-brands fa-whatsapp" aria-hidden="true"></i></a>
+</body>
+</html>

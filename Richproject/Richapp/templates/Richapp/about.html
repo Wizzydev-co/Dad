@@ -1,0 +1,53 @@
+{% load static %}
+{% firstof whatsapp_number "233247905203" as wa_number %}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Learn about Francis Parts, your trusted source for quality automobile spare parts and helpful service.">
+  <title>About Us | Francis Parts</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+  <link rel="stylesheet" href="{% static 'assets/style.css' %}">
+  <link rel="stylesheet" href="{% static 'assets/pages.css' %}">
+</head>
+<body>
+  <a class="skip-link" href="#main">Skip to main content</a>
+  <header class="site-header">
+    <nav class="nav container" aria-label="Main navigation">
+      <a class="logo" href="{% url 'home' %}" aria-label="Francis Parts home"><span class="logo-mark" aria-hidden="true"><i class="fa-solid fa-gear"></i></span><span class="logo-text">Francis <strong>Parts</strong></span></a>
+      <input type="checkbox" id="nav-toggle" class="nav-toggle">
+      <label for="nav-toggle" class="nav-burger"><span class="sr-only">Open or close the menu</span><span class="burger-line" aria-hidden="true"></span></label>
+      <ul class="nav-links">
+        <li><a href="{% url 'home' %}">Home</a></li><li><a href="{% url 'shop_parts' %}">Shop Parts</a></li><li><a href="{% url 'categories' %}">Categories</a></li><li><a href="{% url 'about' %}" aria-current="page">About Us</a></li><li><a href="{% url 'gallery' %}">Gallery</a></li><li><a href="{% url 'contact' %}">Contact</a></li>
+      </ul>
+      <a class="btn btn-whatsapp btn-sm nav-cta" href="https://wa.me/{{ wa_number }}" target="_blank" rel="noopener"><i class="fa-brands fa-whatsapp" aria-hidden="true"></i><span class="nav-cta-label">WhatsApp Us</span></a>
+    </nav>
+  </header>
+  <main id="main">
+    <section class="page-hero" aria-labelledby="page-title">
+      <div class="container page-hero-content"><p class="eyebrow">About Francis Parts</p><h1 id="page-title">The right parts. <span class="text-red">Reliable service.</span></h1><p>We help drivers, mechanics and auto businesses find quality parts that keep vehicles moving.</p></div>
+    </section>
+    <section class="section page-section">
+      <div class="container about-page-grid">
+        <img class="about-page-image" src="{% static 'assets/img/shop.jpg' %}" alt="Organised shelves of automobile spare parts" loading="lazy">
+        <div class="about-page-copy"><p class="eyebrow">Who we are</p><h2>A dependable partner for your vehicle</h2><p>Francis Parts supplies automobile spare parts for a wide range of makes and models. Whether you are maintaining your own car or sourcing parts for a workshop, we make it easier to find what you need.</p><p>Our team is here to help you check availability and identify a suitable part. Share your vehicle make, model, year and, when possible, the part number so we can guide your enquiry.</p><a class="btn btn-red" href="{% url 'contact' %}">Talk to our team <i class="fa-solid fa-arrow-right" aria-hidden="true"></i></a></div>
+      </div>
+    </section>
+    <section class="section section-dark">
+      <div class="container"><header class="section-head"><p class="eyebrow">What you can expect</p><h2>Service built around getting it right</h2><p>Clear support from your first question through to finding the part that fits.</p></header>
+        <div class="values-grid">
+          <article class="value-card"><i class="fa-solid fa-shield-halved" aria-hidden="true"></i><h3>Quality you can trust</h3><p>We focus on reliable parts and help you confirm the details before you order.</p></article>
+          <article class="value-card"><i class="fa-solid fa-screwdriver-wrench" aria-hidden="true"></i><h3>Helpful guidance</h3><p>Tell us what your vehicle needs and our team will help with your enquiry.</p></article>
+          <article class="value-card"><i class="fa-solid fa-car-side" aria-hidden="true"></i><h3>Parts for many vehicles</h3><p>Browse a broad range of categories for popular makes and models.</p></article>
+        </div>
+      </div>
+    </section>
+  </main>
+  <footer class="site-footer"><div class="container footer-inner"><div class="footer-brand"><a class="logo" href="{% url 'home' %}"><span class="logo-mark" aria-hidden="true"><i class="fa-solid fa-gear"></i></span><span class="logo-text">Francis <strong>Parts</strong></span></a><p>Quality Parts. Reliable Performance.</p></div><nav class="footer-nav" aria-label="Footer navigation"><ul><li><a href="{% url 'home' %}">Home</a></li><li><a href="{% url 'categories' %}">Categories</a></li><li><a href="{% url 'about' %}">About Us</a></li><li><a href="{% url 'contact' %}">Contact</a></li></ul></nav></div><div class="footer-bottom"><div class="container"><p>&copy; 2026 Francis Parts. All rights reserved.</p></div></div></footer>
+  <a class="wa-float" href="https://wa.me/{{ wa_number }}" target="_blank" rel="noopener" aria-label="Chat with Francis Parts on WhatsApp"><i class="fa-brands fa-whatsapp" aria-hidden="true"></i></a>
+</body>
+</html>
